@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVI | Graphic Design - Miniaturas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> </head>
+
+<body class="bg-[#0d0d0d] text-white">
+    <canvas id="particle-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <header class="fixed top-0 left-0 w-full flex justify-center p-6 z-50">
+        <nav class="navbar-container flex items-center justify-between w-full max-w-5xl px-4 py-2 rounded-2xl">
+            <div class="flex items-center gap-3">
+                <a href="/PAGINA PRINCIPAL/index.html" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-zinc-400 hover:bg-white/10 hover:text-white transition-all">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <span class="logo-text font-bold text-sm uppercase tracking-tight text-white/90">MINIATURAS</span>
+            </div>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-bold">Galería de Miniaturas</div>
+        </nav>
+    </header>
+
+    <div id="loader-miniaturas" class="fixed inset-0 bg-[#0d0d0d] flex flex-col items-center justify-center z-[100] transition-opacity duration-800">
+        <div class="flex flex-col items-center gap-6 text-center p-8">
+            <img src="/PAGINA PRINCIPAL/img/logo.png" alt="Logo CIVI" class="w-16 h-16 object-contain logo-img animate-pulse">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">Cargando Miniaturas</h1>
+            <p class="text-zinc-500 text-sm max-w-xs">Preparando la galería...</p>
+            <div class="loader-bar-container">
+                <div id="loader-bar-miniatures"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 pt-40 pb-20">
+        <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 opacity-0 transition-opacity duration-800">
+            </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-10 mt-20">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col items-center gap-4 text-center">
+            <p class="text-zinc-500 text-sm tracking-wide">© 2026 <span class="text-white font-medium">CIVI</span>.
+                Casi todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="gallery.js"></script>
+</body>
+
+</html>

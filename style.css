@@ -1,0 +1,1282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* Reset y Base */
+body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body > *:not(#loader) {
+    animation: fadeInContent 1s ease forwards 3s; /* Aparece suave tras el loader */
+    opacity: 0;
+}
+
+@keyframes fadeInContent {
+    to { opacity: 1; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    /* Esto evita que el body sea más largo que su contenido */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* El contenedor del menú (la barra flotante) */
+.navbar-container {
+    background: rgba(10, 10, 10, 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: all 0.4s ease;
+}
+
+/* Estilo de los items del menú */
+.nav-item {
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #a1a1aa; /* Gris zinc suave */
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+/* Hover profesional: El efecto de la caja */
+.nav-item:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08); /* Caja sutil */
+    transform: scale(1.02); /* Crece un pelín */
+}
+
+/* Efecto activo (cuando se hace clic) */
+.nav-item:active {
+    transform: scale(0.95);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* --- MODO CLARO PREMIUM --- */
+.light-mode .navbar-container {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+}
+
+.light-mode .nav-item {
+    color: #52525b;
+}
+
+.light-mode .nav-item:hover {
+    color: #000000;
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Estilo para el contenedor del logo */
+.group img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto evita que la imagen se estire feo */
+}
+
+/* Opcional: Si quieres que tu logo tenga un brillo suave al pasar el mouse */
+.group:hover img {
+    filter: brightness(1.2);
+}
+
+/* Ajuste para el nombre al lado del logo */
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+.nav-item:hover:not(.active) {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- ESTADO ACTIVO / MARCADO (NUEVO) --- */
+/* Esta clase se añade con JavaScript al hacer clic */
+.nav-item.active {
+    color: #ffffff; /* Texto blanco puro */
+    background-color: #212121; /* Gris oscuro sólido (como en tu imagen) */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra para dar volumen */
+    font-weight: 600; /* Texto un poco más grueso */
+}
+
+/* --- MODO CLARO (Adaptación del estado activo) --- */
+.light-mode .nav-item.active {
+    color: #000000; /* Texto negro puro */
+    background-color: #f1f5f9; /* Gris muy claro sólido */
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Estilos de la Sección Hero --- */
+
+/* Botón Principal (Ver Proyectos) */
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 1px solid #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Botón Secundario (Contactar) */
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Ajustes para el Modo Claro en el Hero */
+.light-mode .btn-primary {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+.light-mode .btn-primary:hover {
+    background-color: transparent;
+    color: #000000;
+}
+
+.light-mode .btn-secondary {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #e2e8f0;
+}
+
+.light-mode .btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+.light-mode h1 {
+    color: #0f172a;
+}
+
+.light-mode .text-zinc-400 {
+    color: #64748b;
+}
+
+main {
+    
+    padding-top: 10rem; 
+}
+
+header {
+    position: absolute; 
+    top: 0;
+}
+
+/* Asegura que la imagen dentro del contenedor respete el redondeado */
+.object-cover {
+    object-fit: cover;
+    border-radius: inherit; /* Hereda el rounded-3xl del contenedor */
+}
+
+/* Tarjetas de Estudio */
+.study-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.study-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px); /* Ligero desplazamiento a la derecha */
+}
+
+/* Etiquetas de los cursos */
+.study-tag {
+    background: rgba(99, 102, 241, 0.1); /* Indigo muy suave */
+    color: #4255ff;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    white-space: nowrap;
+    align-self: start;
+}
+
+/* Ajuste Modo Claro para Estudios */
+.light-mode .study-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.light-mode .study-card:hover {
+    border-color: #cbd5e1;
+}
+
+.light-mode .study-card h3 {
+    color: #0f172a;
+}
+
+/* --- Ajustes Modo Claro para Iconos (Añadir al final) --- */
+.light-mode ul i {
+    color: #4255ff; /* Indigo oscuro suave */
+}
+
+.light-mode .study-card .bg-indigo-950 {
+    background-color: #f1f5f9; /* Gris muy claro */
+    border-color: #e2e8f0;
+}
+
+.light-mode .study-card .bg-zinc-800 {
+    background-color: #f1f5f9; /* Gris muy claro */
+    border-color: #e2e8f0;
+}
+
+.light-mode .study-card .text-indigo-400 {
+    color: #4255ff;; /* Indigo oscuro */
+}
+
+.light-mode .study-card .text-zinc-400 {
+    color: #64748b; /* Gris oscuro */
+}
+
+/* Opcional: Para mantener el efecto hover de las tarjetas */
+.light-mode .study-card:hover .flex-shrink-0 {
+    border-color: #4255ff; /* Borde indigo al hacer hover en claro */
+}
+
+/* Contenedor de cada lenguaje */
+.skill-badge {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: default;
+}
+
+.skill-badge img {
+    width: 35px;
+    height: 35px;
+    filter: grayscale(100%) opacity(0.6); /* Por defecto grises para minimalismo */
+    transition: all 0.4s ease;
+}
+
+.skill-badge span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #71717a;
+    transition: all 0.4s ease;
+}
+
+/* Efecto HOVER: Recupera el color original del logo y se ilumina */
+.skill-badge:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.skill-badge:hover img {
+    filter: grayscale(0%) opacity(1); /* Vuelve el color original */
+    transform: scale(1.1);
+}
+
+.skill-badge:hover span {
+    color: #ffffff;
+}
+
+/* Ajuste Modo Claro */
+.light-mode .skill-badge {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+.light-mode .skill-badge span {
+    color: #64748b;
+}
+
+.light-mode .skill-badge:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.light-mode .skill-badge:hover span {
+    color: #0f172a;
+}
+
+/* Contenedor principal de la tarjeta */
+.project-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Área de la imagen */
+.project-image-container {
+    height: 180px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0a0a0a, transparent);
+    z-index: 10;
+}
+
+/* Etiquetas del proyecto */
+.project-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #a1a1aa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Modo Claro Proyectos */
+.light-mode .project-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+.light-mode .project-card h3 {
+    color: #0f172a;
+}
+
+.light-mode .project-tag {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.light-mode .project-overlay {
+    background: linear-gradient(to top, #ffffff, transparent);
+}
+
+#contacto {
+    margin-top: 8rem;
+    padding-bottom: 2rem; /* Reducido al mínimo */
+}
+
+/* Tarjetas de contacto rápido */
+.contact-method-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-method-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(8px);
+}
+
+/* Inputs del Formulario */
+.form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #4255ff;; /* Indigo */
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Modo Claro Contacto */
+.light-mode .contact-method-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+.light-mode .contact-method-card p.text-white {
+    color: #0f172a;
+}
+
+.light-mode .form-input {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.light-mode h3 {
+    color: #0f172a;
+}
+
+/* --- CONFIGURACIÓN DE FONDOS --- */
+
+/* Fondo Modo Oscuro (Base) */
+body {
+    background-color: #0a0a0a;
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Fondo Modo Claro (Suave y profesional) */
+body.light-mode {
+    background-color: #fcfcfc; /* Blanco hueso para no cansar la vista */
+    background-image: 
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(168, 85, 247, 0.03) 0%, transparent 40%);
+    color: #0f172a;
+}
+
+/* --- AJUSTES DE TARJETAS EN MODO CLARO --- */
+
+.light-mode .navbar-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.light-mode .nav-item.active {
+    background-color: #ffffff;
+    color: #4255ff;
+    border-color: rgba(79, 70, 229, 0.1);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+}
+
+.light-mode .project-card, 
+.light-mode .study-card,
+.light-mode .skill-badge,
+.light-mode .contact-method-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.light-mode .project-card:hover, 
+.light-mode .study-card:hover {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.light-mode .form-input {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.light-mode .form-input:focus {
+    border-color: #4255ff;;
+    background: #ffffff;
+}
+
+/* --- LÓGICA DE COLOR PARA LOGO PNG/JPG TRANSPARENTE --- */
+
+/* Estado Normal (Modo Oscuro): El logo blanco se ve brillante */
+#hero-logo-container img {
+    transition: filter 0.5s ease, opacity 0.5s ease;
+    filter: brightness(1); /* Brillo normal, se mantiene blanco */
+}
+
+/* Estado en Modo Claro (NUEVO y CORREGIDO) */
+.light-mode #hero-logo-container img {
+    /* 1. Invertir: El blanco (#fff) se convierte en negro puro (#000) */
+    /* 2. Brillo: Bajamos el brillo para que sea un gris-negro elegante */
+    filter: invert(1) brightness(0.1); 
+    
+    /* Pequeño ajuste de opacidad para mejor integración */
+    opacity: 0.9; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Añadimos un "offset" para que al bajar, el menú no tape el título de la sección */
+section {
+    scroll-margin-top: 100px; 
+}
+
+/* --- ESTILOS FOOTER --- */
+footer {
+    width: 100%;
+    margin-top: 0 !important; /* Forzamos que no haya margen arriba */
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.3); /* Un fondo sutil ayuda a ver el límite */
+}
+
+.light-mode footer {
+    border-color: rgba(0, 0, 0, 0.05);
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.01));
+}
+
+.light-mode footer span.text-white {
+    color: #0f172a;
+}
+
+.light-mode footer i.fa-heart {
+    color: #ef4444;
+}
+
+/* Ajuste del logo pequeño del footer en modo claro */
+.light-mode footer img {
+    filter: invert(1) brightness(0.2);
+}
+
+/* --- AJUSTES DE TEXTO RESALTADO EN MODO CLARO --- */
+
+/* Cuando el body tiene .light-mode... */
+.light-mode #sobre-mi span.text-white {
+    /* ...forzamos un color oscuro para que se lea bien */
+    color: #1a1a1a !important; /* Un negro suave */
+    
+    /* Opcional: Si quieres que tenga un tono más elegante, usa un azul muy oscuro */
+    /* color: #1e3a8a !important; */
+    
+    /* Mantenemos la negrita para que resalte */
+    font-weight: 600; 
+    transition: color 0.5s ease; /* Transición suave al cambiar de tema */
+}
+
+/* Preparamos las tarjetas para contener la luz */
+.study-card, .project-card, .skill-badge {
+    position: relative;
+    overflow: hidden; /* Importante para que la luz no se salga */
+}
+
+/* Capa invisible de luz (Seguimiento interactivo) */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    /* Creamos un círculo de luz Indigo de 600px */
+    background: radial-gradient(
+        600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(99, 102, 241, 0.15), /* Color Indigo muy suave */
+        transparent 40%
+    );
+    z-index: 1; /* Por debajo del texto */
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s ease; /* Aparición suave */
+    pointer-events: none; /* No interfiere con clics */
+}
+
+/* Mostramos la luz solo al hacer hover */
+.study-card:hover .glow-effect, 
+.project-card:hover .glow-effect,
+.skill-badge:hover .glow-effect {
+    opacity: 1;
+}
+
+/* Aseguramos que el contenido real esté sobre la luz */
+.study-card > div, .project-card > div, .skill-badge > img, .skill-badge > span {
+    position: relative;
+    z-index: 2;
+}
+
+/* Fuerza a que la luz esté un pelín por encima del fondo base */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(99, 102, 241, 0.15), 
+        transparent 40%
+    );
+    z-index: 1; /* <-- Asegúrate de que sea 1 */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* IMPORTANTE: El contenido de la tarjeta debe estar por encima de la luz */
+.study-card > div, 
+.project-card > div, 
+.contact-box > form,
+.contact-method-card > div {
+    position: relative;
+    z-index: 2; /* <-- Esto hace que el texto se lea sobre la luz */
+}
+
+/* Quita fondos sólidos que puedan tapar la luz */
+.study-card, .project-card, .contact-box {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Esto fuerza a que el contenedor sea el que mande */
+.study-card, .project-card, .skill-badge, .contact-box, .contact-method-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate; /* Crea un nuevo contexto de apilado para que el z-index 1 sea siempre el fondo */
+}
+
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    /* Usamos !important para que ninguna clase de Tailwind lo pise */
+    background: radial-gradient(
+        600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(25, 29, 255, 0.25), 
+        transparent 40%
+    ) !important;
+    z-index: -1; /* Lo mandamos al fondo absoluto de la tarjeta */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* Mostramos la luz al hacer hover en el PADRE */
+.study-card:hover .glow-effect, 
+.project-card:hover .glow-effect,
+.skill-badge:hover .glow-effect,
+.contact-box:hover .glow-effect,
+.contact-method-card:hover .glow-effect {
+    opacity: 1;
+}
+
+/* Esto arregla que el glow no tape los inputs y que el layout sea estable */
+.contact-box, .contact-method-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02); /* Fondo base muy sutil */
+    isolation: isolate; /* Esto es MAGIA: crea una capa base para el z-index */
+}
+
+.contact-box .glow-effect, 
+.contact-method-card .glow-effect {
+    z-index: -1; /* El brillo se queda detrás del contenido */
+}
+
+.form-input {
+    position: relative;
+    z-index: 10; /* Los inputs siempre encima para poder escribir */
+}
+
+/* Para que la tarjeta de estudios también mantenga el grid */
+.study-card {
+    display: block; /* O flex si lo prefieres, pero sin bg-zinc sólido */
+}
+
+/* Esto asegura que el brillo funcione igual que en el formulario */
+.contact-method-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02); /* Fondo base sutil */
+    isolation: isolate; /* Crea la capa base */
+    cursor: default;
+}
+
+.contact-method-card .glow-effect {
+    z-index: -1; /* Envía el brillo detrás del texto de Discord */
+}
+
+.contact-method-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Para que todas las tarjetas midan lo mismo aunque el texto varíe */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+}
+
+/* Estilo para las etiquetas de lenguaje */
+.project-tag {
+    font-size: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #a1a1aa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Efecto en el link de "Visitar" */
+.project-card a:hover i {
+    transform: translate(2px, -2px);
+    transition: transform 0.2s ease;
+}
+
+/* --- LOADER CINEMÁTICO --- */
+#loader {
+    position: fixed;
+    inset: 0;
+    background-color: #0a0a0a; /* Mismo fondo que el body */
+    z-index: 10000; /* Por encima de todo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px; /* Añade profundidad para animaciones 3D */
+}
+
+.loader-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Animación del Logo: Grande y Central --- */
+.logo-reveal-container {
+    position: relative;
+    z-index: 20; /* Logo por encima del texto inicial */
+    opacity: 0;
+    transform: scale(0.1) translateY(50px); /* Empieza muy pequeño y abajo */
+    animation: logoEntrancePro 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.loader-logo-img {
+    width: 250px; /* Logo mucho más grande */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.3)); /* Brillo suave Indigo */
+}
+
+@keyframes logoEntrancePro {
+    0% {
+        opacity: 0;
+        transform: scale(0.1) translateY(50px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1) translateY(0); /* Crece y sube */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(-30px); /* Se asienta un poco más arriba */
+    }
+}
+
+/* --- Contenedor de Textos: Revelación desde detrás --- */
+.text-reveal-wrapper {
+    position: absolute;
+    top: 100%; /* Empieza justo debajo del logo */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    z-index: 10; /* Detrás del logo en Z */
+    overflow: hidden; /* Importante para el efecto de revelado */
+}
+
+.text-reveal-content {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-100%); /* Empieza 'dentro' del logo */
+    animation: textRevealPro 1s cubic-bezier(0.19, 1, 0.22, 1) forwards 1.2s; /* Retraso para que el logo actúe primero */
+}
+
+@keyframes textRevealPro {
+    0% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* Baja y se revela */
+    }
+}
+
+.welcome-text {
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 2.2rem; /* Texto más grande */
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 5px;
+    background: linear-gradient(180deg, #fff 0%, #a1a1aa 100%); /* Degradado de blanco a gris zinc */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.loading-subtext {
+    color: #818cf8; /* Tu color Indigo claro */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 5px; /* Más espaciado para profesionalismo */
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* --- Barra de progreso integrada --- */
+.loader-bar-container {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+#loader-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4255ff, #84b8fc); /* Degradado de Indigo a Púrpura */
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    border-radius: 10px;
+    transition: width 0.2s ease; /* Transición más rápida para fluidez */
+}
+
+/* --- Salida del loader (Fade out suave) --- */
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+}
+
+/* --- ANIMACIONES DE SCROLL --- */
+
+/* Estado inicial: invisible y un poco más abajo */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    /* El cubic-bezier da un movimiento más orgánico que el 'ease' normal */
+}
+
+/* Estado activo: cuando el usuario llega a la sección */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Opcional: Si quieres que los elementos dentro de la sección 
+   aparezcan con un pequeño retraso (stagger), usa esto: */
+.reveal.active .skill-badge, 
+.reveal.active .project-card,
+.reveal.active .study-card {
+    animation: fadeInItem 0.6s ease forwards;
+}
+
+@keyframes fadeInItem {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- NUEVOS ESTILOS PARA TARJETAS DE PROYECTOS CON IMÁGENES --- */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 450px; /* Un poco más altas para acomodar la imagen */
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Contenedor de la imagen */
+.project-image-container {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Imagen del proyecto */
+.project-card img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover img {
+    transform: scale(1.08); /* Zoom suave en hover */
+}
+
+/* Superposición Degradada sobre la imagen */
+.project-overlay {
+    background: linear-gradient(to top, #0a0a0a 0%, rgba(10, 10, 10, 0.8) 20%, rgba(10, 10, 10, 0) 60%);
+    pointer-events: none; /* Deja pasar los clics a la imagen si fuera necesario */
+}
+
+/* Etiquetas de proyecto */
+.project-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #a1a1aa;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+}
+
+/* Animaciones en los links */
+.project-card a i {
+    transition: transform 0.3s ease;
+}
+
+/* --- MODO CLARO PROYECTOS --- */
+.light-mode .project-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.light-mode .project-card h3 {
+    color: #0f172a;
+}
+
+.light-mode .project-overlay {
+    background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.8) 20%, rgba(255, 255, 255, 0) 60%);
+}
+
+.light-mode .project-tag {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #e2e8f0;
+}
+
+/* Estilo para el idioma activo */
+.active-lang {
+    color: #4255ff !important; /* Tu color Indigo */
+    text-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+}
+
+/* Ajuste para modo claro si lo usas */
+.light-mode .active-lang {
+    color: #4255ff !important;
+}
+
+.lang-btn {
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.logo-img {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Opcional: Si quieres que el logo negro tenga un poco de contraste 
+   en modo claro si el fondo no es blanco puro */
+.light-mode .logo-img {
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+}
+
+/* Cuando el body tenga light-mode, cambia el color del texto del logo */
+.light-mode .logo-text {
+    color: #18181b !important; /* Un negro Zinc-900 muy elegante */
+}
+
+/* También para el texto del Loader si quieres que cambie al final */
+.light-mode .welcome-text {
+    color: #18181b;
+}
+
+.light-mode .loading-subtext {
+    color: #52525b;
+}
+
+.light-mode .nav-item {
+    color: #52525b; /* Gris oscuro */
+}
+
+.light-mode .nav-item.active, 
+.light-mode .nav-item:hover {
+    color: #4255ff; /* Indigo para el modo claro */
+}
+
+/* Clase para mostrar el botón */
+#scroll-top.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Ajuste para Modo Claro */
+.light-mode #scroll-top {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.2);
+    color: #5bcbff;
+}
+
+.light-mode #scroll-top:hover {
+    background: #4255ff;
+    color: white;
+}
+
+/* --- EFECTO GLOW INTERACTIVO (SIGUE AL RATÓN) --- */
+.study-card, .project-card, .contact-method-card, .contact-box {
+    position: relative;
+}
+
+/* La capa de brillo */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(99, 102, 241, 0.1), /* Tu color Indigo muy suave */
+        transparent 40%
+    );
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+/* Solo se ve cuando pasas el ratón por la tarjeta */
+.study-card:hover .glow-effect,
+.project-card:hover .glow-effect,
+.contact-method-card:hover .glow-effect,
+.contact-box:hover .glow-effect {
+    opacity: 1;
+}
+
+/* Ajuste para Modo Claro (Glow más sutil) */
+.light-mode .glow-effect {
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(79, 70, 229, 0.08), 
+        transparent 40%
+    );
+}
+
+/* Contenedor padre de las tarjetas */
+.study-card, .project-card, .contact-method-card, .contact-box, .skill-badge {
+    position: relative;
+    overflow: hidden;
+}
+
+/* El círculo de luz */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    /* Creamos el gradiente usando las variables que enviará el JS */
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(99, 102, 241, 0.15), 
+        transparent 40%
+    );
+    z-index: 1; /* Por debajo del contenido (z-10) */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none; /* Para que puedas hacer clic en lo que hay debajo */
+}
+
+/* Mostrar cuando el ratón entra en la tarjeta */
+.study-card:hover .glow-effect,
+.project-card:hover .glow-effect,
+.contact-method-card:hover .glow-effect,
+.contact-box:hover .glow-effect,
+.skill-badge:hover .glow-effect {
+    opacity: 1;
+}
+
+/* 1. Definimos el brillo */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    /* Usamos las variables que envía el JS */
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(99, 102, 241, 0.15), 
+        transparent 40%
+    );
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none; /* Crucial para que no bloquee clics */
+}
+
+/* 2. Hacemos que se vea al pasar el ratón */
+.study-card:hover .glow-effect,
+.project-card:hover .glow-effect,
+.contact-method-card:hover .glow-effect,
+.contact-box:hover .glow-effect,
+.skill-badge:hover .glow-effect {
+    opacity: 1;
+}
+
+/* 3. Aseguramos que el contenido esté POR ENCIMA del brillo */
+.study-card > div:not(.glow-effect),
+.project-card > div:not(.glow-effect),
+.contact-method-card > div:not(.glow-effect),
+.contact-box > form {
+    position: relative;
+    z-index: 10;
+}
+
+/* Contenedor padre: Forzamos posición relativa */
+.study-card, .project-card, .contact-method-card, .contact-box, .skill-badge {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* El Brillo: Lo ponemos en la capa base */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(99, 102, 241, 0.2), 
+        transparent 40%
+    );
+    z-index: 0; /* Capa 0 */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+/* El Contenido: LO FORZAMOS ARRIBA DEL TODO */
+/* Buscamos el div que contiene el texto/imágenes dentro de la tarjeta */
+.study-card > div:not(.glow-effect), 
+.project-card > div:not(.glow-effect), 
+.contact-method-card > div:not(.glow-effect),
+.skill-badge > img, .skill-badge > span {
+    position: relative !important;
+    z-index: 20 !important; /* Capa 20 (por encima del brillo) */
+    pointer-events: auto;
+}
+
+/* Mostrar al hacer hover */
+.study-card:hover .glow-effect,
+.project-card:hover .glow-effect,
+.contact-method-card:hover .glow-effect,
+.contact-box:hover .glow-effect,
+.skill-badge:hover .glow-effect {
+    opacity: 1;
+}
+
+.skill-badge img {
+    width: 48px; /* Tamaño fijo para todos */
+    height: 48px;
+    object-fit: contain; /* Esto evita que Photoshop se estire */
+    filter: grayscale(1) brightness(0.8);
+    transition: all 0.3s ease;
+}
+
+.skill-badge:hover img {
+    filter: grayscale(0) brightness(1.1);
+    transform: scale(1.1);
+}
+
+/* --- FONDO MODO OSCURO (Default) --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* Gradiente radial profundo para dar profundidad */
+    background: radial-gradient(circle at 0% 0%, #121212 0%, #0a0a0a 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efecto de luces ambientales en las esquinas */
+body::before {
+    content: "";
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- FONDO MODO CLARO --- */
+body.light-mode {
+    background: radial-gradient(circle at 50% -20%, #ffffff 0%, #f0f2f5 100%);
+    background-attachment: fixed;
+    color: #1a1a1a;
+}
+
+body.light-mode::before {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+}
+
+/* Efecto opcional: Añade un grano muy sutil para que se vea texturizado */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.02; /* Casi invisible, pero da calidad */
+    pointer-events: none;
+    z-index: 50;
+    filter: contrast(150%) brightness(100%);
+}
+
+/* --- FONDO BASE --- */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0d0d0d; /* Fondo base muy oscuro */
+    color: white;
+    z-index: 0;
+}
+
+/* --- MODO CLARO --- */
+body.light-mode {
+    background-color: #f7f7f9;
+    color: #1a1a1a;
+}
